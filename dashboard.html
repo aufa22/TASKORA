@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taskora Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+
+<div class="sidebar">
+  <div>
+    <div class="logo">✔ Taskora</div>
+
+    <div class="menu">
+      <div class="active">🏠 Dashboard</div>
+      
+      
+    </div>
+  </div>
+
+  <div class="user-box">
+    <p><b>User</b></p>
+    <p id="userEmail">-</p>
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+
+
+<main class="main">
+<div id="dashboardNotice" role="status" aria-live="polite" class="notice hidden"></div>
+
+  <div class="header">
+    <div>
+      <h2>Selamat datang 👋</h2>
+      <div class="sub">Kelola tugas, fokus, dan mood kamu dalam satu tempat</div>
+    </div>
+    <div id="dateNow"></div>
+  </div>
+
+  
+  <div class="cards">
+    <div class="card">
+      <p>📋 Total Tugas</p>
+      <h2 id="totalTask">0</h2>
+      <small>Jumlah semua tugas</small>
+    </div>
+
+    <div class="card">
+      <p>✅ Tugas Selesai</p>
+      <h2 id="doneTask">0</h2>
+      <small>Yang sudah dikerjakan</small>
+    </div>
+
+    <div class="card">
+      <p>⏱ Fokus Hari Ini</p>
+      <h2 id="focusTime">0m</h2>
+      <small>Total waktu fokus</small>
+    </div>
+
+    <div class="card">
+      <p>🔥 Streak</p>
+      <h2 id="streak">0 hari</h2>
+      <small>Konsistensi kamu</small>
+    </div>
+  </div>
+
+  
+  <div class="grid">
+
+    
+    <div class="card">
+      <h3>📝 To-Do List</h3>
+      <p class="sub">Tambahkan dan selesaikan tugas harianmu</p>
+
+      <form id="taskForm">
+      <label for="taskInput">Nama tugas</label>
+      <input id="taskInput" placeholder="Tambah tugas baru..." required maxlength="300">
+      <div class="task-options">
+        <label>Prioritas <select id="taskPriority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
+        <label>Deadline <input type="date" id="taskDeadline"></label>
+      </div>
+      <button type="submit">Tambah</button>
+      </form>
+      <label for="taskFilter">Tampilkan</label>
+      <select id="taskFilter"><option value="all">Semua</option><option value="active">Aktif</option><option value="done">Selesai</option></select>
+
+      <ul id="taskList"></ul>
+
+      <div class="empty" id="emptyText">
+        Belum ada tugas
+      </div>
+    </div>
+
+    
+    <div class="card">
+      <h3>⏱ Pomodoro</h3>
+      <p class="sub">Fokus 25 menit, lalu istirahat</p>
+
+      <p id="timerStatus">Sesi fokus</p>
+      <div class="circle" id="timer">25:00</div>
+
+      <div class="p-btn-pomodoro">
+        <button id="startTimerButton" onclick="startTimer()">Start</button>
+        <button onclick="resetTimer()">Reset</button>
+      </div>
+      
+    </div>
+
+    
+    <div class="card">
+      <h3>😊 Mood Tracker</h3>
+      <p class="sub">Pilih perasaanmu hari ini</p>
+
+      <div class="mood">
+        <button type="button" aria-label="Semangat" aria-pressed="false" onclick="setMood(this)">😊</button>
+        <button type="button" aria-label="Baik" aria-pressed="false" onclick="setMood(this)">🙂</button>
+        <button type="button" aria-label="Biasa" aria-pressed="false" onclick="setMood(this)">😐</button>
+        <button type="button" aria-label="Lelah atau kesal" aria-pressed="false" onclick="setMood(this)">😡</button>
+      </div>
+
+      <div class="insight" id="moodText">
+        Mood mempengaruhi produktivitasmu
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script src="taskora-core.js"></script>
+<script src="dashboard.js"></script>
+
+</body>
+</html>
